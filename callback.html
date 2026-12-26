@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>NPIS 카페24 인증 연결</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:12vh auto;padding:24px;color:#18354a}h1{font-size:1.5rem}.note{padding:16px;background:#f1f6f8;border-radius:8px;line-height:1.7}a{display:inline-block;margin-top:16px;padding:12px 18px;background:#126b73;color:#fff;border-radius:6px;text-decoration:none}</style>
+</head>
+<body>
+<h1>NPIS 인증을 로컬 PC로 전달합니다</h1>
+<p id="status" class="note">일회용 승인 코드를 저장하지 않고 NPIS 로컬 프로그램으로 전달하고 있습니다.</p>
+<a id="continue" hidden>NPIS로 돌아가기</a>
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const state = params.get("state");
+  const error = params.get("error");
+  const status = document.getElementById("status");
+  const button = document.getElementById("continue");
+  if (error || !code || !state) {
+    status.textContent = "카페24 승인 결과에 code 또는 state가 없습니다. NPIS에서 다시 인증을 시작해 주세요.";
+    history.replaceState(null, "", window.location.pathname);
+    return;
+  }
+  const local = new URL("http://127.0.0.1:18766/oauth/callback");
+  local.searchParams.set("code", code);
+  local.searchParams.set("state", state);
+  button.href = local.href;
+  button.hidden = false;
+  history.replaceState(null, "", window.location.pathname);
+  window.location.replace(local.href);
+})();
+</script>
+</body>
+</html>
