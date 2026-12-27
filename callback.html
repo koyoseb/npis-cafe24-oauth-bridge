@@ -27,7 +27,7 @@
     history.replaceState(null, "", window.location.pathname);
     return;
   }
-  const local = new URL("http://127.0.0.1:18768/oauth/callback");
+  const local = new URL("http://127.0.0.1:18769/oauth/callback");
   local.searchParams.set("code", code);
   local.searchParams.set("state", state);
   button.href = local.href;
